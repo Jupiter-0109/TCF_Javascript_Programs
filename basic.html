@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Basic JavaScript Programs</title>
+</head>
+<body>
+  <h1>Basic JavaScript Programs</h1>
+  <div id="output"></div>
+
+  <script>
+    function print(msg) {
+      document.getElementById("output").innerHTML += msg + "<br>";
+    }
+
+    // 1. Hello World
+    print("1. Hello, World!");
+
+    // 2. Add Two Numbers
+    let a = 10, b = 20;
+    print("2. Sum: " + (a + b));
+
+    // 3. Even or Odd
+    let num = 7;
+    if (num % 2 === 0) {
+      print("3. " + num + " is Even");
+    } else {
+      print("3. " + num + " is Odd");
+    }
+
+    // 4. Largest of Three Numbers
+    let x = 15, y = 42, z = 29;
+    if (x > y && x > z) {
+      print("4. " + x + " is the largest");
+    } else if (y > z) {
+      print("4. " + y + " is the largest");
+    } else {
+      print("4. " + z + " is the largest");
+    }
+
+    // 5. Factorial
+    let n = 5, fact = 1;
+    for (let i = 1; i <= n; i++) {
+      fact *= i;
+    }
+    print("5. Factorial of " + n + " is " + fact);
+
+    // 6. Reverse a String
+    let str = "JavaScript";
+    let reversed = str.split("").reverse().join("");
+    print("6. Reversed: " + reversed);
+
+    // 7. Palindrome Check
+    let word = "madam";
+    let revWord = word.split("").reverse().join("");
+    if (word === revWord) {
+      print("7. " + word + " is a Palindrome");
+    } else {
+      print("7. " + word + " is not a Palindrome");
+    }
+
+    // 8. Multiplication Table
+    let number = 5;
+    let table = "";
+    for (let i = 1; i <= 10; i++) {
+      table += number + " x " + i + " = " + (number * i) + "<br>";
+    }
+    print("8. Multiplication Table of " + number + ":<br>" + table);
+
+    // 9. Fibonacci Series
+    let n1 = 0, n2 = 1, nextTerm, terms = 10;
+    let fibSeries = "";
+    for (let i = 1; i <= terms; i++) {
+      fibSeries += n1 + " ";
+      nextTerm = n1 + n2;
+      n1 = n2;
+      n2 = nextTerm;
+    }
+    print("9. Fibonacci Series: " + fibSeries);
+
+    // 10. Prime Number Check
+    let primeNum = 29;
+    let isPrime = true;
+    if (primeNum <= 1) {
+      isPrime = false;
+    } else {
+      for (let i = 2; i <= Math.sqrt(primeNum); i++) {
+        if (primeNum % i === 0) {
+          isPrime = false;
+          break;
+        }
+      }
+    }
+    if (isPrime) {
+      print("10. " + primeNum + " is a Prime number");
+    } else {
+      print("10. " + primeNum + " is not a Prime number");
+    }
+  </script>
+</body>
+</html>

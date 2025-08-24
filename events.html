@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html>
+<body>
+  <input type="text" id="name" placeholder="Type your name">
+  <button id="btn">Say Hello</button>
+  <p id="msg"></p>
+
+  <script>
+    document.getElementById("btn").addEventListener("click", function() {
+      let name = document.getElementById("name").value;
+      document.getElementById("msg").innerHTML = "Hello, " + name;
+    });
+  </script>
+</body>
+</html>

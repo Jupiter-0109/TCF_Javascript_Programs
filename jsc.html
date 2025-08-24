@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Cookie Playground</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      font-size: 14px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      background-color: #007bff;
+      color: white;
+      transition: background 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    #log {
+      margin-top: 15px;
+      border: 1px solid #ccc;
+      padding: 10px;
+      background-color: #f9f9f9;
+      height: 150px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 14px;
+    }
+
+    #cookieBox {
+      width: 60px;
+      height: 60px;
+      background-color: orange;
+      margin-top: 20px;
+      border-radius: 10px;
+      transition: transform 0.4s, background-color 0.4s;
+    }
+
+    .bounce {
+      transform: translateY(-20px) rotate(10deg);
+    }
+
+    .success { color: green; }
+    .error { color: red; }
+    .info { color: blue; }
+
+    table {
+      margin-top: 20px;
+      border-collapse: collapse;
+      width: 100%;
+    }
+    th, td {
+      border: 1px solid #ddd;
+      padding: 8px;
+    }
+    th {
+      background: #f2f2f2;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>JavaScript Cookie Playground</h2>
+
+  <button onclick="setCookieExample()">Set Cookie</button>
+  <button onclick="getCookieExample()">Get Cookie</button>
+  <button onclick="deleteCookieExample()">Delete Cookie</button>
+  <button onclick="listCookies()">List All Cookies</button>
+
+  <div id="log"></div>
+  <div id="cookieBox"></div>
+  <div id="cookieTable"></div>
+
+  <script>
+    const logDiv = document.getElementById("log");
+    const box = document.getElementById("cookieBox");
+    const tableDiv = document.getElementById("cookieTable");
+
+    function randomColor() {
+      const colors = ["orange", "tomato", "skyblue", "limegreen", "violet", "gold"];
+      return colors[Math.floor(Math.random() * colors.length)];
+    }
+
+    function log(msg, type="info") {
+      const p = document.createElement("p");
+      p.textContent = msg;
+      p.className = type;
+      logDiv.appendChild(p);
+      logDiv.scrollTop = logDiv.scrollHeight;
+    }
+
+    function animateBox() {
+      box.style.backgroundColor = randomColor();
+      box.classList.add("bounce");
+      setTimeout(() => box.classList.remove("bounce"), 400);
+    }
+
+    function setCookieExample() {
+      const d = new Date();
+      d.setTime(d.getTime() + (7 * 24 * 60 * 60 * 1000));
+      const expires = "expires=" + d.toUTCString();
+      const randomUser = "User" + Math.floor(Math.random() * 100);
+
+      document.cookie = "username=" + randomUser + "; " + expires + "; path=/";
+      log("Cookie 'username' set to '" + randomUser + "'", "success");
+      animateBox();
+    }
+
+    function getCookieExample() {
+      const name = "username=";
+      const decodedCookie = decodeURIComponent(document.cookie);
+      const cookies = decodedCookie.split(';');
+      let found = false;
+
+      for (let c of cookies) {
+        c = c.trim();
+        if (c.indexOf(name) === 0) {
+          const value = c.substring(name.length);
+          log("Found: username = " + value, "success");
+          found = true;
+          break;
+        }
+      }
+
+      if (!found) log("Cookie 'username' not found", "error");
+      animateBox();
+    }
+
+    function deleteCookieExample() {
+      document.cookie = "username=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/;";
+      log("Cookie 'username' deleted", "error");
+      animateBox();
+    }
+
+    function listCookies() {
+      const decodedCookie = decodeURIComponent(document.cookie);
+      const cookies = decodedCookie.split(';').map(c => c.trim()).filter(c => c);
+
+      if (cookies.length === 0) {
+        log("No cookies found", "error");
+        tableDiv.innerHTML = "";
+        return;
+      }
+
+      let html = "<table><tr><th>Name</th><th>Value</th></tr>";
+      cookies.forEach(c => {
+        const parts = c.split("=");
+        html += `<tr><td>${parts[0]}</td><td>${parts[1]}</td></tr>`;
+      });
+      html += "</table>";
+
+      tableDiv.innerHTML = html;
+      log("Listing all cookies (" + cookies.length + ")", "info");
+      animateBox();
+    }
+  </script>
+</body>
+</html>
